@@ -1,1 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>世界鳥類生態圖鑑 · Bird Album 風格升級版</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-soft: #eff3ee;
+      --primary: #1e563f;
+      --primary-light: #2f7a5b;
+      --accent: #d97736;
+      --heart: #e14b63;
+      --text: #1c242b;
+      --text-muted: #5b6873;
+      --border: #e1e6e0;
+      --shadow: 0 8px 24px rgba(24, 45, 34, 0.06);
+      --radius: 18px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Bird Album 風格簡約導航列 */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a,
+    .my-birds-pill {
+      text-decoration: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .my-birds-pill {
+      background: #fff1f3;
+      color: var(--heart);
+      border-color: #ffd5dc;
+      font-weight: 700;
+    }
+
+    .my-birds-pill.active {
+      background: var(--heart);
+      color: #fff;
+    }
+
+    /* 頁首介紹區 */
+    .hero {
+      max-width: 1220px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #1b4b37 0%, #2b6b4f 60%, #3d8b67 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      min-width: 260px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .stat-tile span {
+      font-size: 0.76rem;
+      opacity: 0.9;
+    }
+
+    /* Bird Album 風格「認鳥」互動工具列 */
+    .identify-panel {
+      max-width: 1220px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      display: inline-block;
+    }
+
+    .tools-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 230px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 主容器 */
+    main {
+      max-width: 1220px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 模式一：圖鑑詳情卡片模式 */
+    .bird-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 22px;
+    }
+
+    /* 模式二：Bird Album 風格極簡貼紙牆模式 */
+    .bird-grid.sticker-mode {
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .bird-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .bird-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(20, 45, 32, 0.11);
+    }
+
+    .bird-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #eaf0eb;
+      overflow: hidden;
+    }
+
+    .sticker-mode .bird-media {
+      aspect-ratio: 1 / 1;
+      margin: 12px 12px 0;
+      border-radius: 14px;
+      border: 2px solid #f0f3ef;
+    }
+
+    .bird-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .bird-card:hover .bird-media img {
+      transform: scale(1.04);
+    }
+
+    .bird-media.missing img {
+      display: none;
+    }
+
+    .img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .bird-media.missing .img-fallback {
+      display: flex;
+    }
+
+    .top-badges {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .region-badge {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      pointer-events: auto;
+    }
+
+    .fav-btn {
+      pointer-events: auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #8895a1;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .fav-btn.saved {
+      color: var(--heart);
+    }
+
+    .upload-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 32, 24, 0.72);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .upload-pill:hover {
+      background: var(--primary);
+    }
+
+    .bird-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .bird-titles h2 {
+      font-size: 1.24rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .bird-en {
+      font-size: 0.92rem;
+      color: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .bird-sci {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* AVONET 形態尺寸條 */
+    .avonet-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* 1–12 月活躍趨勢條 */
+    .season-box {
+      background: #f9fbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .season-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .months-bar {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 3px;
+    }
+
+    .m-cell {
+      text-align: center;
+      font-size: 0.68rem;
+      padding: 3px 0;
+      border-radius: 4px;
+      background: #ecefeb;
+      color: #7d8983;
+      font-weight: 600;
+    }
+
+    .m-cell.active {
+      background: #b7dfc9;
+      color: #164733;
+    }
+
+    .m-cell.peak {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .m-cell.breed {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .info-block {
+      background: #fafcfa;
+      border-left: 3px solid var(--primary-light);
+      padding: 9px 11px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .info-block.breed {
+      border-left-color: var(--accent);
+      background: #fffaf5;
+    }
+
+    .info-block strong {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+      color: var(--primary);
+    }
+
+    .info-block.breed strong {
+      color: #b8561a;
+    }
+
+    /* 貼紙模式隱藏繁複文字，保留極簡資訊 */
+    .sticker-mode .breadcrumb,
+    .sticker-mode .info-block,
+    .sticker-mode .season-box,
+    .sticker-mode .status-text,
+    .sticker-mode .region-badge,
+    .sticker-mode .upload-pill {
+      display: none;
+    }
+
+    .sticker-mode .bird-body {
+      padding: 14px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .sticker-mode .avonet-row {
+      justify-content: center;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .sticker-mode .card-footer {
+      justify-content: center;
+    }
+
+    .status-text {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .detail-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .detail-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* 賞鳥熱點與比較表區塊 */
+    .section-card {
+      margin-top: 38px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .section-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .hotspot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .hotspot-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .hotspot-item h4 {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hotspot-meta {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hotspot-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 22, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.62);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #e9efe9;
+    }
+
+    .modal-content {
+      padding: 24px 28px 30px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+      padding: 14px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    .modal-section {
+      margin-top: 16px;
+    }
+
+    .modal-section h4 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 4px;
+    }
+
+    .ext-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .ext-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">🕊️</span>
+        <span>世界鳥類圖鑑 · Bird Guide</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#birdGrid">鳥類名錄</a>
+        <a href="#hotspots">賞鳥點</a>
+        <a href="#summary-table">生態比較表</a>
+        <a href="https://birdalbum.com/zh-hant/" target="_blank" rel="noopener">Bird Album ↗</a>
+        <button class="my-birds-pill" id="myBirdsToggle">♡ 我的鳥 (<span id="favCount">0</span>/5)</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-box">
+      <div class="hero-copy">
+        <div class="hero-tag">IOC 15.2 分類 · 羽色體型認鳥 · 逐月觀察趨勢</div>
+        <h1>世界鳥類生態圖鑑</h1>
+        <p>
+          結合 <strong>Bird Album</strong> 的圖鑑導覽與互動「認鳥」邏輯，收錄 5 種來自雪國山林、澳洲雨林、台灣高山與潮間帶的迷人鳥類，完整呈現中文名、英文名、體型測量、生存習性與繁衍奧秘。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-tile"><strong>5</strong><span>收錄鳥種</span></div>
+        <div class="stat-tile"><strong>4</strong><span>鳥類科別</span></div>
+        <div class="stat-tile"><strong>12</strong><span>逐月熱度軸</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bird Album 風格：先點體型／顏色認鳥 -->
+  <section class="identify-panel" aria-label="認鳥篩選器">
+    <div class="panel-card">
+      <div class="panel-row">
+        <div class="filter-group">
+          <span class="group-label">📏 體型認鳥：</span>
+          <button class="pill-btn size-btn active" data-size="all">全部體型</button>
+          <button class="pill-btn size-btn" data-size="sparrow">麻雀或更小</button>
+          <button class="pill-btn size-btn" data-size="starling">八哥大小</button>
+          <button class="pill-btn size-btn" data-size="pigeon">鴿子到烏鴉</button>
+        </div>
+
+        <div class="tools-right">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="搜尋鳥名、學名或習性..." />
+          </div>
+          <div class="view-switch" role="group" aria-label="排版切換">
+            <button class="view-btn active" id="btnCardView">圖鑑詳情</button>
+            <button class="view-btn" id="btnStickerView">貼紙牆</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-row">
+        <div class="filter-group">
+          <span class="group-label">🎨 羽色特徵：</span>
+          <button class="pill-btn color-btn active" data-color="all">全部羽色</button>
+          <button class="pill-btn color-btn" data-color="white"><span class="color-dot" style="background:#fff"></span>白色</button>
+          <button class="pill-btn color-btn" data-color="pink"><span class="color-dot" style="background:#e83e8c"></span>粉紅／橘胸</button>
+          <button class="pill-btn color-btn" data-color="rufous"><span class="color-dot" style="background:#c76a32"></span>栗紅／棕色</button>
+          <button class="pill-btn color-btn" data-color="green"><span class="color-dot" style="background:#2e6f40"></span>金屬綠</button>
+          <button class="pill-btn color-btn" data-color="black"><span class="color-dot" style="background:#222"></span>黑色斑紋</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="status-bar">
+      <span>💡 圖例：深綠為觀察／遷移高峰月，橘色外框為繁殖重頭戲月份。</span>
+      <span id="resultCount">顯示 5 / 5 種鳥類</span>
+    </div>
+
+    <div class="bird-grid" id="birdGrid"></div>
+
+    <!-- 賞鳥熱點推薦（仿 Bird Album 賞鳥點區塊） -->
+    <section id="hotspots" class="section-card">
+      <h3>📍 推薦賞鳥點（Hotspots）與最佳觀鳥月份</h3>
+      <p class="section-sub">想親眼遇見這 5 種鳥類嗎？以下為對應生態區與高紀錄賞鳥地點參考：</p>
+      <div class="hotspot-grid" id="hotspotGrid"></div>
+    </section>
+
+    <!-- 生態與繁衍總覽表 -->
+    <section id="summary-table" class="section-card">
+      <h3>📊 世界鳥類形態、習性與繁衍比較表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>中文名稱</th>
+              <th>英文名稱 / 學名</th>
+              <th>體型級別</th>
+              <th>體長／體重</th>
+              <th>食性</th>
+              <th>繁殖關鍵特色</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="birdModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+      <img class="modal-img" id="modalImg" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    世界鳥類生態圖鑑 · 排版邏輯參考 Bird Album（IOC 15.2 / AVONET / eBird / IUCN）· 實拍圖片來源：Wikimedia Commons
+  </footer>
+
+  <script>
+    const birdsData = [
+      {
+        id: 1,
+        anchor: "bird-1",
+        sizeGroup: "sparrow",
+        sizeLabel: "麻雀或更小",
+        colors: ["white", "black"],
+        image: "https://upload.wikimedia.org/wikipedia/commons/c/c3/%E3%82%B7%E3%83%9E%E3%82%A8%E3%83%8A%E3%82%AC.jpg",
+        backupImage: "https://upload.wikimedia.org/wikipedia/commons/2/25/Long-tailed_tit_%28Aegithalos_caudatus%29_on_a_twig.jpg",
+        credit: "Craft GIN / Wikimedia Commons (CC0)",
+        region: "歐亞溫帶／日本北海道",
+        zhName: "北長尾山雀（白頭型／雪之妖精）",
+        alias: "銀喉長尾山雀（廣義）、長尾山雀、島江長尾山雀",
+        enName: "Long-tailed Tit",
+        sciName: "Aegithalos caudatus",
+        order: "雀形目 Passeriformes",
+        family: "長尾山雀科 Aegithalidae",
+        length: "13–15 cm（尾羽佔 7–9 cm）",
+        weight: "5.5–9.5 g",
+        iucn: "無危 (LC)",
+        // 1-12月狀態: 1=常出現, 2=高峰, b=繁殖月
+        months: [2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2],
+        breedMonths: [4, 5, 6],
+        bestTime: "11月–翌年3月（雪季最易群聚觀察）",
+        hotspot: "日本北海道旭川・札幌圓山公園",
+        hotspotDesc: "冬季落葉後白雪映襯純白羽色，常成群於樹枝間活動，是拍攝「雪之妖精」的聖地。",
+        habitat: "溫帶落葉林、針闊葉混交林、灌木叢、河岸林地與城市公園。",
+        diet: "食蟲性為主（小型昆蟲、蜘蛛、蛾卵與幼蟲），秋冬偶食種子、漿果與樹汁。",
+        habitSummary: "非繁殖季組成 6–17 隻緊密家族群，冬季夜晚相互擠靠取暖，擅長在細枝末端倒掛覓食。",
+        breedSummary: "4–6 月繁殖，具「合作繁殖」行為。以苔蘚、蛛絲、地衣與逾 2,000 片絨羽築橢圓囊狀巢，產卵 7–12 枚，孵卵 12–14 天。",
+        habitDetail: "體型極小且散熱快，使北長尾山雀發展出高度社會化的群居取暖策略。圖中頭部雪白的北海道亞種（A. c. japonicus）在冬季最受矚目，牠們常與山雀類混群，在枝梢快速穿梭並發出細碎高頻的聯繫鳴聲。",
+        breedDetail: "每年 3 月鳥群拆分成一夫一妻配對築巢。其袋狀巢由苔蘚與蜘蛛卵繭絲編織而成，具極佳彈性可隨雛鳥長大而撐寬，內襯逾兩千根絨羽。產卵 7–12 枚，孵卵約 12–14 天。若部分家族成員當季繁殖失敗，還會回來協助親鳥餵食雛鳥，大幅提升幼鳥存活率。"
+      },
+      {
+        id: 2,
+        anchor: "bird-2",
+        sizeGroup: "sparrow",
+        sizeLabel: "麻雀或更小",
+        colors: ["pink", "black"],
+        image: "https://upload.wikimedia.org/wikipedia/commons/3/30/Petroica_rodinogaster.jpg",
+        backupImage: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Petroica_rodinogaster_-_Myrtle_Forest.jpg",
+        credit: "JJ Harrison / Wikimedia Commons (CC BY-SA 3.0)",
+        region: "澳洲東南部／塔斯馬尼亞",
+        zhName: "粉紅鴝（粉紅鴝鶲）",
+        alias: "粉紅知更鳥、玫瑰胸鴝鶲",
+        enName: "Pink Robin",
+        sciName: "Petroica rodinogaster",
+        order: "雀形目 Passeriformes",
+        family: "鴝鶲科 Petroicidae",
+        length: "13.5–14 cm",
+        weight: "9–13 g",
+        iucn: "無危 (LC)",
+        months: [1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 1],
+        breedMonths: [9, 10, 11, 12, 1],
+        bestTime: "4月–8月（冬季短距離降遷至低地公園較易見）",
+        hotspot: "澳洲維多利亞州 Blackburn Lake / Yan Yean",
+        hotspotDesc: "澳洲墨爾本近郊濕潤森林與湖畔保護區，秋冬季節常可發現前來度冬的雄雌個體。",
+        habitat: "澳洲東南部及塔斯馬尼亞島的涼溫帶雨林、苔蘚溪谷與濕潤尤加利樹林底層。",
+        diet: "完全以無脊椎動物為主，如甲蟲、蜘蛛、毛毛蟲與螞蟻，冬季偶爾啄食少量漿果。",
+        habitSummary: "兩性羽色差異明顯：雄鳥黑灰羽搭配亮粉紅胸腹、前額一小白點；雌鳥橄欖褐色。常靜立低枝俯衝捕蟲。",
+        breedSummary: "南半球春夏季（9 月至翌年 3 月）繁殖。雌鳥以苔蘚、植物纖維與蛛絲築深杯狀巢，產卵 2–4 枚，單獨孵卵約 16 天。",
+        habitDetail: "雖然俗稱 Robin，但屬於澳洲本土的鴝鶲科。牠們性格沉靜，偏愛潮濕陰暗且長滿羊齒植物與苔蘚的森林下層，多半單獨或成對停棲於離地不高的枝頭，眼睛緊盯落葉層或樹皮縫隙，發現獵物即閃電俯衝叼起。",
+        breedDetail: "繁殖高峰落在 9 月至翌年 1 月，每季最多可育 2 窩。雌鳥獨立以深綠苔蘚、樹皮纖維與大量蜘蛛絲於樹杈築起精緻的深杯狀巢，外層黏附地衣偽裝、內層鋪墊獸毛與細根。每窩產 2–4 枚蛋，雌鳥負責孵化約 16 天，破殼後由雌雄親鳥共同餵養。"
+      },
+      {
+        id: 3,
+        anchor: "bird-3",
+        sizeGroup: "sparrow",
+        sizeLabel: "麻雀或更小",
+        colors: ["rufous", "black", "white"],
+        image: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Black-throated_Tit_%28Aegithalos_concinnus%29_-on_branch.jpg",
+        backupImage: "",
+        credit: "Wikimedia Commons (CC BY-SA 2.0 · 台灣武陵農場)",
+        region: "台灣／東亞及喜馬拉雅山區",
+        zhName: "紅頭山雀（紅頭長尾山雀）",
+        alias: "小叮噹、紅頭仔、紅頭長尾山雀",
+        enName: "Black-throated Tit",
+        sciName: "Aegithalos concinnus",
+        order: "雀形目 Passeriformes",
+        family: "長尾山雀科 Aegithalidae",
+        length: "約 10 cm",
+        weight: "5–8 g",
+        iucn: "無危 (LC)",
+        months: [1, 1, 2, 2, 2, 1, 1, 1, 1, 2, 2, 1],
+        breedMonths: [3, 4, 5, 6],
+        bestTime: "3月–5月（春暖花開繁殖活躍）、10月–11月",
+        hotspot: "台灣台中武陵農場・大雪山・四川青城山",
+        hotspotDesc: "中高海拔闊葉林與混合林常見數十隻群體穿梭樹冠，鳴聲清脆細碎。",
+        habitat: "台灣中、高海拔闊葉林與針闊混交林；亦廣泛分布於喜馬拉雅山麓、中國南方至中南半島。",
+        diet: "昆蟲、蜘蛛與蟲卵為主，亦會啄食植物漿果、嫩芽及花蜜。",
+        habitSummary: "性情極度活潑，常數十隻集結穿梭樹冠層並與山雀、畫眉混群。招牌動作是倒掛在枝葉下方啄食昆蟲。",
+        breedSummary: "台灣主要於 3–6 月繁殖，築「不倒翁型」囊狀巢並內襯羽毛，每窩產 4–6 枚卵，也會採行合作繁殖。",
+        habitDetail: "擁有亮橘紅頭頂、黑色粗眼罩與喉部黑色圓斑，因體型圓滾嬌小被台灣鳥友暱稱為「小叮噹」。全年活動於樹冠中上層，很少落至地面，群體移動時會不斷發出「唧唧啾啾」的聯繫聲。",
+        breedDetail: "繁殖季為每年 3–6 月。紅頭山雀與北長尾山雀同樣具備高超的築巢技巧，利用苔蘚、地衣與蜘蛛絲在樹枝間懸吊織成側上方開口的橢圓囊狀巢，內部塞滿羽毛保暖。每窩產 4–6 枚帶細斑的白卵，親鳥共同孵卵與育雛，部分家族成員也會擔任幫手協助餵食。"
+      },
+      {
+        id: 4,
+        anchor: "bird-4",
+        sizeGroup: "pigeon",
+        sizeLabel: "鴿子到烏鴉",
+        colors: ["green", "white", "rufous"],
+        image: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Ducula_aenea_-San_Diego_Zoo%2C_California%2C_USA-8a.jpg",
+        backupImage: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Green_Imperial-Pigeon_%28Ducula_aenea%29_5.jpg",
+        credit: "Bonnie Dean / Wikimedia Commons (CC BY 2.0)",
+        region: "南亞／東南亞／印尼蘇拉威西",
+        zhName: "綠皇鳩（栗頸亞種）",
+        alias: "大綠斑鳩、大綠鳩、綠南鳩",
+        enName: "Green Imperial Pigeon",
+        sciName: "Ducula aenea (D. a. paulina)",
+        order: "鴿形目 Columbiformes",
+        family: "鳩鴿科 Columbidae",
+        length: "36–48 cm",
+        weight: "365–650 g",
+        iucn: "無危 (LC)",
+        months: [2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2],
+        breedMonths: [1, 2, 3, 4, 5, 6],
+        bestTime: "12月–翌年2月（晨昏常高飛穿越森林樹冠）",
+        hotspot: "斯里蘭卡 Anuradhapura・印尼蘇拉威西林區",
+        hotspotDesc: "熱帶森林或古老林苑高樹頂端極易聽見其低沉渾厚的「嗚—嗚」共鳴鳴叫。",
+        habitat: "南亞至東南亞熱帶常綠闊葉林、紅樹林與島嶼森林冠層；圖中栗頸亞種分布於印尼蘇拉威西一帶。",
+        diet: "純粹食果性，主食野生無花果（榕果）、肉豆蔻等大型森林核果與漿果。",
+        habitSummary: "大型樹棲果鳩，高居森林樹冠層，能直接整顆吞食比頭還大的果實，排出的種子仍具發芽力，是雨林重要種子散播者。",
+        breedSummary: "雄鳥會垂直攀升後俯衝炫耀求偶；高樹築簡樸枯枝盤巢，每窩通常僅產 1 枚白卵，雙親輪流孵卵約 28 天並以鴿乳育雛。",
+        habitDetail: "淡灰白的頭胸部搭配金屬銅綠色背羽，而蘇拉威西特有的栗頸亞種在後頸處還多了一抹醒目的栗棕色斑塊。牠們飛行速度極快且路線筆直，幾乎只在森林頂端移動，僅偶爾落地舔食礦物鹽土或飲水。",
+        breedDetail: "求偶時雄鳥會從林冠突然垂直爬升再向下俯衝滑翔。鳥巢築於高大喬木枝椏上，僅由少許細枯枝交疊成淺盤狀。不同於多數生兩顆蛋的斑鳩，皇鳩屬每窩通常只產 1 枚純白卵，由雌雄親鳥輪流孵化約 28 天，再共同分泌營養豐富的「嗉囊乳（鴿乳）」哺育雛鳥約三週離巢。"
+      },
+      {
+        id: 5,
+        anchor: "bird-5",
+        sizeGroup: "starling",
+        sizeLabel: "八哥大小",
+        colors: ["rufous", "white", "black"],
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/b1/Charadrius_alexandrinus_-_Kentish_Plover_04.jpg",
+        backupImage: "https://upload.wikimedia.org/wikipedia/commons/d/de/Charadrius_alexandrinus_%2822684751300%29.jpg",
+        credit: "Wikimedia Commons",
+        region: "歐亞非大陸／台灣沿海濕地",
+        zhName: "東方環頸鴴",
+        alias: "環頸鴴、白領鴴、金斑鴴",
+        enName: "Kentish Plover",
+        sciName: "Anarhynchus alexandrinus",
+        order: "鴴形目 Charadriiformes",
+        family: "鴴科 Charadriidae",
+        length: "15–18 cm",
+        weight: "40–44 g",
+        iucn: "無危 (LC)",
+        months: [2, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2],
+        breedMonths: [3, 4, 5, 6, 7],
+        bestTime: "10月–翌年5月（冬候鳥高峰及春末繁殖季）",
+        hotspot: "台灣新北挖仔尾自然保留區・彰濱潮間帶",
+        hotspotDesc: "台灣北部與中部河口沙灘退潮時極常見，冬季常集結數百隻於高灘休憩。",
+        habitat: "海岸沙灘、河口泥灘地、潮間帶、鹽田與內陸鹼性湖泊。",
+        diet: "沙蠶、小型甲殼類、螺貝類、海濱蠅類及各種潮間帶昆蟲。",
+        habitSummary: "隨潮汐起落晝夜覓食，採「小跑一段、急停、啄食」節奏。胸前「中斷不連續的黑色頸環」是辨識關鍵。",
+        breedSummary: "3–7 月直接在沙礫灘壓出淺凹坑產 2–3 枚保護色卵，孵卵 24–27 天。親鳥會演出「擬傷行為」引開天敵，並會沾濕腹羽替蛋降溫。",
+        habitDetail: "台灣海岸與濕地最經典的小型涉禽之一，繁殖期雄鳥頭頂呈栗褐色並帶有黑色額帶與過眼線，胸側各有一塊黑色領斑但中央斷開不相連。奔跑極快，常與濱鷸混群在退潮後的泥灘地活動。",
+        breedDetail: "台灣擁有穩定的度冬族群與在地繁殖留鳥。牠們在開闊沙地或碎石灘掘淺坑，週邊鋪些貝殼碎屑便開始產卵（每窩 2–3 枚）。當掠食者或人類靠近巢區，親鳥會刻意垂翼跛行，假裝受傷將威脅引離巢穴；高溫時還會飛到水邊沾濕腹部羽毛再回來孵蛋降溫。雛鳥為早熟型，破殼後數小時即能自行奔走跟隨親鳥覓食。"
+      }
+    ];
+
+    const monthNames = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+    const birdGrid = document.getElementById("birdGrid");
+    const hotspotGrid = document.getElementById("hotspotGrid");
+    const tableBody = document.getElementById("tableBody");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("searchInput");
+    const sizeButtons = document.querySelectorAll(".size-btn");
+    const colorButtons = document.querySelectorAll(".color-btn");
+    const myBirdsToggle = document.getElementById("myBirdsToggle");
+    const favCountEl = document.getElementById("favCount");
+    const btnCardView = document.getElementById("btnCardView");
+    const btnStickerView = document.getElementById("btnStickerView");
+    const modal = document.getElementById("birdModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
+
+    let state = {
+      size: "all",
+      color: "all",
+      search: "",
+      onlyFav: false,
+      view: "card",
+      favs: JSON.parse(localStorage.getItem("world_birds_favs") || "[]"),
+      customImages: {}
+    };
+
+    function updateFavCounter() {
+      favCountEl.textContent = state.favs.length;
+    }
+
+    window.toggleFav = function (birdId) {
+      if (state.favs.includes(birdId)) {
+        state.favs = state.favs.filter((id) => id !== birdId);
+      } else {
+        state.favs.push(birdId);
+      }
+      localStorage.setItem("world_birds_favs", JSON.stringify(state.favs));
+      updateFavCounter();
+      renderCards();
+    };
+
+    window.handleImgError = function (imgEl, birdId) {
+      const bird = birdsData.find((b) => b.id === birdId);
+      if (bird && bird.backupImage && !imgEl.dataset.triedBackup) {
+        imgEl.dataset.triedBackup = "true";
+        imgEl.src = bird.backupImage;
+      } else {
+        imgEl.parentElement.classList.add("missing");
+      }
+    };
+
+    window.handleImageUpload = function (event, birdId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      state.customImages[birdId] = URL.createObjectURL(file);
+      renderCards();
+    };
+
+    function getImageSrc(bird) {
+      return state.customImages[bird.id] || bird.image;
+    }
+
+    function renderMonthsBar(bird) {
+      return bird.months
+        .map((val, idx) => {
+          const m = idx + 1;
+          const isPeak = val === 2 ? "peak" : "active";
+          const isBreed = bird.breedMonths.includes(m) ? "breed" : "";
+          return `<div class="m-cell ${isPeak} ${isBreed}" title="${m}月">${monthNames[idx]}</div>`;
+        })
+        .join("");
+    }
+
+    function renderHotspots() {
+      hotspotGrid.innerHTML = birdsData
+        .map(
+          (b) => `
+          <div class="hotspot-item">
+            <h4>${b.hotspot}</h4>
+            <div class="hotspot-meta">代表鳥種：${b.zhName.split("（")[0]} ｜ 推薦：${b.bestTime.split("（")[0]}</div>
+            <p class="hotspot-desc">${b.hotspotDesc}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = birdsData
+        .map(
+          (b) => `
+          <tr>
+            <td><strong>${b.zhName}</strong></td>
+            <td>${b.enName}<br><small style="color:#667"><em>${b.sciName}</em></small></td>
+            <td>${b.sizeLabel}</td>
+            <td>${b.length}<br><small style="color:#667">${b.weight}</small></td>
+            <td>${b.diet}</td>
+            <td>${b.breedSummary}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderCards() {
+      const filtered = birdsData.filter((b) => {
+        const matchSize = state.size === "all" || b.sizeGroup === state.size;
+        const matchColor = state.color === "all" || b.colors.includes(state.color);
+        const matchFav = !state.onlyFav || state.favs.includes(b.id);
+        const q = state.search.trim().toLowerCase();
+        const hay = `${b.zhName} ${b.alias} ${b.enName} ${b.sciName} ${b.family} ${b.habitat} ${b.habitSummary} ${b.breedSummary}`.toLowerCase();
+        const matchSearch = !q || hay.includes(q);
+        return matchSize && matchColor && matchFav && matchSearch;
+      });
+
+      birdGrid.classList.toggle("sticker-mode", state.view === "sticker");
+      resultCount.textContent = `顯示 ${filtered.length} / ${birdsData.length} 種鳥類`;
+
+      if (filtered.length === 0) {
+        birdGrid.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的鳥種，請點擊「全部體型」或「全部羽色」重設條件。</div>`;
+        return;
+      }
+
+      birdGrid.innerHTML = filtered
+        .map((b) => {
+          const isSaved = state.favs.includes(b.id);
+          return `
+          <article class="bird-card" id="${b.anchor}">
+            <div class="bird-media">
+              <div class="top-badges">
+                <span class="region-badge">📍 ${b.region}</span>
+                <button class="fav-btn ${isSaved ? "saved" : ""}" onclick="toggleFav(${b.id})" title="加入／移除我的鳥收藏">
+                  ${isSaved ? "♥" : "♡"}
+                </button>
+              </div>
+              <img
+                src="${getImageSrc(b)}"
+                alt="${b.zhName} (${b.enName})"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="handleImgError(this, ${b.id})"
+              />
+              <div class="img-fallback">
+                <strong>圖片載入失敗</strong>
+                <span>請檢查網路或點右下角上傳圖片</span>
+              </div>
+              <label class="upload-pill">
+                📷 換成自訂圖片
+                <input type="file" accept="image/*" hidden onchange="handleImageUpload(event, ${b.id})" />
+              </label>
+            </div>
+
+            <div class="bird-body">
+              <span class="breadcrumb">${b.order.split(" ")[0]} › ${b.family.split(" ")[0]}</span>
+              <div class="bird-titles">
+                <h2>${b.zhName}</h2>
+                <div class="bird-en">${b.enName}</div>
+                <div class="bird-sci">${b.sciName}</div>
+              </div>
+
+              <div class="avonet-row">
+                <span class="chip">📏 ${b.length.split("（")[0]}</span>
+                <span class="chip">⚖️ ${b.weight}</span>
+                <span class="chip">🛡️ ${b.iucn}</span>
+              </div>
+
+              <div class="season-box">
+                <div class="season-head">
+                  <span>📅 1–12月出現與繁殖節奏</span>
+                  <span>最佳：${b.bestTime.split("（")[0]}</span>
+                </div>
+                <div class="months-bar">${renderMonthsBar(b)}</div>
+              </div>
+
+              <div class="info-block">
+                <strong>🌿 生存習性</strong>
+                ${b.habitSummary}
+              </div>
+
+              <div class="info-block breed">
+                <strong>🥚 如何繁衍</strong>
+                ${b.breedSummary}
+              </div>
+
+              <div class="card-footer">
+                <span class="status-text">圖源：${b.credit}</span>
+                <button class="detail-btn" onclick="openModal(${b.id})">完整圖鑑卡 →</button>
+              </div>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    window.openModal = function (birdId) {
+      const b = birdsData.find((item) => item.id === birdId);
+      if (!b) return;
+
+      modalImg.src = getImageSrc(b);
+      modalImg.alt = b.zhName;
+      modalImg.style.display = "block";
+      modalImg.onerror = () => {
+        if (b.backupImage && modalImg.src !== b.backupImage) {
+          modalImg.src = b.backupImage;
+        } else {
+          modalImg.style.display = "none";
+        }
+      };
+
+      const birdAlbumSearchUrl = `https://birdalbum.com/zh-hant/?q=${encodeURIComponent(b.sciName)}`;
+
+      modalContent.innerHTML = `
+        <span class="breadcrumb">Bird Guide › ${b.order} › ${b.family}</span>
+        <h2 style="margin-top:8px;">${b.zhName}</h2>
+        <div class="bird-en">${b.enName}</div>
+        <div class="bird-sci">${b.sciName} · 別名：${b.alias}</div>
+
+        <div class="modal-grid">
+          <div><strong>體型分類：</strong><br>${b.sizeLabel}</div>
+          <div><strong>體長尺寸：</strong><br>${b.length}</div>
+          <div><strong>體重範圍：</strong><br>${b.weight}</div>
+          <div><strong>IUCN 等級：</strong><br>${b.iucn}</div>
+        </div>
+
+        <div class="season-box" style="margin-bottom:14px;">
+          <div class="season-head">
+            <span>📅 逐月活躍與繁殖時程（橘框為繁殖期）</span>
+            <span>推薦月份：${b.bestTime}</span>
+          </div>
+          <div class="months-bar">${renderMonthsBar(b)}</div>
+        </div>
+
+        <div class="modal-section">
+          <h4>🏞️ 棲息環境與代表賞鳥點</h4>
+          <p>${b.habitat}</p>
+          <p style="margin-top:6px;"><strong>推薦賞鳥點：</strong>${b.hotspot} — ${b.hotspotDesc}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>🍽️ 食性與生存習性</h4>
+          <p><strong>主要食性：</strong>${b.diet}</p>
+          <p style="margin-top:6px;">${b.habitDetail}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>🐣 築巢與繁衍方式</h4>
+          <p>${b.breedDetail}</p>
+        </div>
+
+        <a class="ext-link" href="https://birdalbum.com/zh-hant/" target="_blank" rel="noopener">
+          🔍 前往 Bird Album 探索更多鳥類貼紙與賞鳥點 ↗
+        </a>
+      `;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    };
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    sizeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sizeButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.size = btn.dataset.size;
+        renderCards();
+      });
+    });
+
+    colorButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        colorButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.color = btn.dataset.color;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderCards();
+    });
+
+    myBirdsToggle.addEventListener("click", () => {
+      state.onlyFav = !state.onlyFav;
+      myBirdsToggle.classList.toggle("active", state.onlyFav);
+      renderCards();
+    });
+
+    btnCardView.addEventListener("click", () => {
+      state.view = "card";
+      btnCardView.classList.add("active");
+      btnStickerView.classList.remove("active");
+      renderCards();
+    });
+
+    btnStickerView.addEventListener("click", () => {
+      state.view = "sticker";
+      btnStickerView.classList.add("active");
+      btnCardView.classList.remove("active");
+      renderCards();
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    updateFavCounter();
+    renderHotspots();
+    renderTable();
+    renderCards();
+  </script>
+</body>
+</html>
